@@ -18,16 +18,16 @@ subprojects {
             }
             if (project.hasProperty("android")) {
                 project.android.kotlinOptions {
-                    // Kotlin 2.3 no longer accepts language levels below 1.9,
-                    // which some older plugins still explicitly request.
-                    def minimumSupportedVersion = org.gradle.util.GradleVersion.version("1.9")
+                    // Kotlin 2.2 no longer accepts language/API levels below
+                    // 1.8, which some older plugins still explicitly request.
+                    def minimumSupportedVersion = org.gradle.util.GradleVersion.version("1.8")
                     if (languageVersion != null &&
                             org.gradle.util.GradleVersion.version(languageVersion) < minimumSupportedVersion) {
-                        languageVersion = "1.9"
+                        languageVersion = "1.8"
                     }
                     if (apiVersion != null &&
                             org.gradle.util.GradleVersion.version(apiVersion) < minimumSupportedVersion) {
-                        apiVersion = "1.9"
+                        apiVersion = "1.8"
                     }
                 }
             }
@@ -37,30 +37,10 @@ subprojects {
 
 subprojects {
     afterEvaluate { project ->
-        if (project.plugins.hasPlugin("com.android.application")) {
+        if (project.plugins.hasPlugin("com.android.application") ||
+                project.plugins.hasPlugin("com.android.library")) {
             project.android {
-                compileSdkVersion 37
-            }
-        } else if (project.plugins.hasPlugin("com.android.library")) {
-            // Plugins compile against at least the project's compile SDK and
-            // keep a newer one they ask for, since their sources may use APIs
-            // only that platform has. A preview or add-on platform is kept as is.
-            def pluginCompileSdk = project.android.compileSdk
-            def pluginUsesPreviewOrAddon = project.android.compileSdkPreview != null ||
-                    (pluginCompileSdk == null && project.android.compileSdkVersion != null)
-            if (pluginUsesPreviewOrAddon) {
-                project.logger.lifecycle(
-                        "FlutterFlow: ${project.name} keeps compileSdk " +
-                        "${project.android.compileSdkVersion}")
-            } else if (pluginCompileSdk == null ||
-                    pluginCompileSdk < 37) {
-                project.android {
-                    compileSdkVersion 37
-                }
-            } else if (pluginCompileSdk > 37) {
-                project.logger.lifecycle(
-                        "FlutterFlow: ${project.name} keeps compileSdk ${pluginCompileSdk}, " +
-                        "above the project's 37")
+                compileSdkVersion 36
             }
         }
         if (project.hasProperty('android')) {
