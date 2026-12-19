@@ -70,7 +70,7 @@ dependencies:
   pointer_interceptor_platform_interface: 0.10.0+1
   pointer_interceptor_web: 0.10.2+1
   provider: 6.1.5
-  purchases_flutter: 9.9.5
+  purchases_flutter: ^9.9.5
   sensors_plus: ^6.1.2
   shared_preferences: 2.5.3
   shared_preferences_android: 2.4.10
